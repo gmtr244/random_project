@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+projects/harcama-takipci/harcamalar.json
+projects/js-gorev-planlayici/tasks.json
+projects/java-kutuphane-cli/*.class
+projects/rust-zindan-simulasyonu/target/
