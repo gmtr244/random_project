@@ -44,7 +44,8 @@ public class LibraryApp {
             return;
         }
         if (args[0].equals("borrow") && args.length > 1) {
-            System.out.println(borrow(args[1]));
+            String bookName = String.join(" ", java.util.Arrays.copyOfRange(args, 1, args.length));
+            System.out.println(borrow(bookName));
             return;
         }
         System.out.println("Usage: list | borrow <BookName>");

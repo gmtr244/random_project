@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const DATA_FILE = path.join(path.dirname(new URL(import.meta.url).pathname), 'tasks.json');
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const DATA_FILE = path.join(__dirname, 'tasks.json');
 
 function loadTasks() {
   if (!fs.existsSync(DATA_FILE)) return [];
@@ -40,9 +43,12 @@ function summary() {
 const [,, cmd, ...rest] = process.argv;
 
 if (cmd === 'add') {
-  const [title, priority] = rest;
-  if (!title) throw new Error('Usage: add <title> [priority]');
-  const task = addTask(title, priority || 'medium');
+  if (rest.length < 1) throw new Error('Usage: add <title> [priority]');
+  const hasPriority = ['low', 'medium', 'high'].includes(rest.at(-1));
+  const priority = hasPriority ? rest.at(-1) : 'medium';
+  const titleWords = hasPriority ? rest.slice(0, -1) : rest;
+  const title = titleWords.join(' ');
+  const task = addTask(title, priority);
   console.log(`Added #${task.id} - ${task.title}`);
 } else if (cmd === 'done') {
   const id = Number(rest[0]);

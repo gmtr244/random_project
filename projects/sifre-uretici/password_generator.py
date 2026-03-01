@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 import argparse
-import random
+import secrets
 import string
 
 
@@ -19,7 +19,7 @@ def generate_password(length: int, include_symbols: bool = True) -> str:
     if include_symbols:
         chars += "!@#$%^&*()-_=+"
 
-    return "".join(random.choice(chars) for _ in range(length))
+    return "".join(secrets.choice(chars) for _ in range(length))
 
 
 def estimate_strength(password: str) -> str:
